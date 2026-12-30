@@ -161,6 +161,14 @@ def run(game):
     s = sub(s, "  let navPadUsed = false, ", "  let kHeld = false, navPadUsed = false, ", what='main.js')
     # the pause menu always opens on its first button
     s = sub(s, "for (const gp of P) gp.buttons.forEach((b, i) => { if (b.pressed) b0[i] = true; }); navPrev = b0; navHint(null);", "for (const gp of P) gp.buttons.forEach((b, i) => { if (b.pressed) b0[i] = true; }); navPrev = b0; navHint(null); navMem.delete('pause'); if ($('pause').contains(document.activeElement)) document.activeElement.blur();", what='main.js')
+    # the menu's chat stays on its last messages, unless the player scrolled up; the right stick scrolls it
+    s = sub(s, "    function render() { const atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 30; log.textContent = '';",
+            "    let follow = true; const toEnd = () => { if (!log.clientHeight) follow = true; else if (follow) log.scrollTop = log.scrollHeight; };\n"
+            "    log.addEventListener('scroll', () => { if (log.clientHeight) follow = log.scrollTop + log.clientHeight >= log.scrollHeight - 30; }); new ResizeObserver(toEnd).observe(log);\n"
+            "    function render() { const top0 = log.scrollTop; log.textContent = '';", what='main.js')
+    s = sub(s, "      if (atEnd) log.scrollTop = log.scrollHeight; }\n", "      if (follow) toEnd(); else log.scrollTop = top0; }\n", what='main.js')
+    s = sub(s, "find(x => can(x)); if (e) e.scrollTop += y * 16; }", "find(x => can(x)) || (root.id === 'menu' && can($('hc_log')) ? $('hc_log') : null); if (e) e.scrollTop += y * 16; }", what='main.js')
+    s = sub(s, "d.title = tr('Clic derecho: editar o borrar'); ", '', what='main.js')   # no right click here
     s = sub(s, '`\\n${t.laps} vueltas.`', "`\\n${t.laps} ${+t.laps === 1 ? 'vuelta' : 'vueltas'}.`", what='main.js')
     s, n = re.subn(r"out\.join\(''\) \+ '<a href=.*?</a>'; el\.setAttribute", "out.join(''); el.setAttribute", s)
     if n != 1:

@@ -20,7 +20,7 @@ Big Red Racing (Big Red Software, 1995).
 | --- | --- |
 | Console | PS5 Slim, model CFI-2114 |
 | Firmware | 13.60, jailbroken |
-| Game | Big Red Report 1.8.9 |
+| Game | Big Red Report 1.8.10 |
 | Engine | Parallax Browser 0.7.0 |
 
 No other console model or firmware was tested.
@@ -49,6 +49,7 @@ copy, and stops if a new version of the game moved one of the lines it expects.
 | `tools/art.py` | icon and cover named Big Red Racing (the logo is read from your disc) |
 | `tools/add_game.py` | prepares your own copy of the 1995 game |
 | `tools/deploy.py` | copies everything to the console over FTP |
+| `tools/serve.py` | the built title in the PC's browser, at `http://localhost:8099/game/BigRedRacing.html`: quick checks of texts and menus |
 | `lang/pt-BR.json` | Brazilian Portuguese, in the place of the European one |
 | `agents/testador-ps5.md` | a Claude Code agent that tests the title on the console (needs a PS5 MCP server) |
 
@@ -74,6 +75,7 @@ files edited are `README.md` and `README.pt.md`, with a notice at the top.
 - Lists open with ✕ in their own window; the pause menu always starts on its first button; ○ leaves the map editor; a button being assigned no longer acts on the menu.
 - Fixed picture settings: 1080p with automatic resolution, 60 fps limit, automatic detail. The PS5's GPU counts as a good one, and each race starts again at full resolution.
 - The laps chosen for Grand Prix and Kanjo Loop no longer stay for the other modes.
+- The menu's chat stays on its last messages, and the right stick scrolls it. The hint about right-clicking your messages is gone: editing them needs a mouse.
 - 1995 game: help for the controller, and holding Options goes back to the modern game.
 - Some team names, "You" and route names that were not translated.
 

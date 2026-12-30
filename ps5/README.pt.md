@@ -20,7 +20,7 @@ Big Red Racing (Big Red Software, 1995).
 | --- | --- |
 | Console | PS5 Slim, modelo CFI-2114 |
 | Firmware | 13.60, desbloqueado |
-| Jogo | Big Red Report 1.8.9 |
+| Jogo | Big Red Report 1.8.10 |
 | Motor | Parallax Browser 0.7.0 |
 
 Nenhum outro modelo ou firmware foi testado.
@@ -47,6 +47,7 @@ versão nova do jogo tiver mudado alguma linha esperada.
 - `tools/art.py`: ícone e capa com o nome Big Red Racing (o logo é lido do seu disco).
 - `tools/add_game.py`: prepara a sua cópia do jogo de 1995.
 - `tools/deploy.py`: copia tudo para o console por FTP.
+- `tools/serve.py`: abre o título montado no navegador do PC, em `http://localhost:8099/game/BigRedRacing.html`, para conferir textos e menus.
 - `lang/pt-BR.json`: português do Brasil no lugar do de Portugal.
 - `agents/testador-ps5.md`: agente do Claude Code que testa o título no console.
 
@@ -72,6 +73,7 @@ editados são `README.md` e `README.pt.md`, com um aviso no topo.
 - As listas abrem com ✕ em uma janela própria; a pausa sempre começa no primeiro botão; ○ sai do editor de mapas; o botão que está sendo configurado não aciona mais o menu.
 - Imagem fixa: 1080p com resolução automática, limite de 60 fps e detalhe automático. A GPU do PS5 é tratada como boa, e cada corrida recomeça na resolução cheia.
 - As voltas escolhidas no Grand Prix e no Kanjo Loop não passam mais para os outros modos.
+- O chat do menu fica nas últimas mensagens e rola com o analógico direito. A dica de clicar com o botão direito nas suas mensagens saiu: editá-las exige mouse.
 - Jogo de 1995: ajuda para o controle, e segurar Options volta ao jogo moderno.
 - Alguns nomes de equipe, "Você" e nomes de rota que não eram traduzidos.
 
