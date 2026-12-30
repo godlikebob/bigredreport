@@ -162,9 +162,10 @@ def run(game):
     # the pause menu always opens on its first button
     s = sub(s, "for (const gp of P) gp.buttons.forEach((b, i) => { if (b.pressed) b0[i] = true; }); navPrev = b0; navHint(null);", "for (const gp of P) gp.buttons.forEach((b, i) => { if (b.pressed) b0[i] = true; }); navPrev = b0; navHint(null); navMem.delete('pause'); if ($('pause').contains(document.activeElement)) document.activeElement.blur();", what='main.js')
     # the menu's chat stays on its last messages, unless the player scrolled up; the right stick scrolls it
+    # (a scroll event can come after the box shrank: only a position that went up counts as scrolling up)
     s = sub(s, "    function render() { const atEnd = log.scrollTop + log.clientHeight >= log.scrollHeight - 30; log.textContent = '';",
-            "    let follow = true; const toEnd = () => { if (!log.clientHeight) follow = true; else if (follow) log.scrollTop = log.scrollHeight; };\n"
-            "    log.addEventListener('scroll', () => { if (log.clientHeight) follow = log.scrollTop + log.clientHeight >= log.scrollHeight - 30; }); new ResizeObserver(toEnd).observe(log);\n"
+            "    let follow = true, logY = 0; const toEnd = () => { if (!log.clientHeight) { follow = true; logY = 0; } else if (follow) { log.scrollTop = log.scrollHeight; logY = log.scrollTop; } };\n"
+            "    log.addEventListener('scroll', () => { if (!log.clientHeight) return; const t = log.scrollTop; if (t + log.clientHeight >= log.scrollHeight - 30) follow = true; else if (t < logY - 1) follow = false; logY = t; }); new ResizeObserver(toEnd).observe(log);\n"
             "    function render() { const top0 = log.scrollTop; log.textContent = '';", what='main.js')
     s = sub(s, "      if (atEnd) log.scrollTop = log.scrollHeight; }\n", "      if (follow) toEnd(); else log.scrollTop = top0; }\n", what='main.js')
     s = sub(s, "find(x => can(x)); if (e) e.scrollTop += y * 16; }", "find(x => can(x)) || (root.id === 'menu' && can($('hc_log')) ? $('hc_log') : null); if (e) e.scrollTop += y * 16; }", what='main.js')
