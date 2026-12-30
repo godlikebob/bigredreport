@@ -1,3 +1,5 @@
+> **Este é um fork com uma versão não oficial para PS5**, em [`ps5/`](ps5/README.pt.md). Todo o crédito pelo jogo é do projeto original, **[BigRedReport/bigredreport](https://github.com/BigRedReport/bigredreport)**; Este fork não tem garantia, suporte nem promessa de atualização; tudo abaixo é o README original.
+
 # Big Red Report
 
 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md) · **Português** · [Deutsch](README.de.md)
